@@ -264,6 +264,9 @@ function dessinerDecompte() {
  * Initialiser les propriétés des lucioles et du joueur dans la partie de jeu.
  */
 function initialiserPartieJeu() {
+    // Réinitialiser les touches enfoncées
+    touchesEnfoncees = {};
+
     joueur.largeur = imgJoueur.width;
     joueur.hauteur = imgJoueur.height;
     joueur.x = CENTRE - joueur.largeur / 2;
