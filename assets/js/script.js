@@ -203,7 +203,7 @@ function animerPersonnage() {
 
     // Déplacer le personnage le long du contour du canvas.
     if (joueurAnimationIntro.dir === "droite") {
-        if (joueurAnimationIntro.x < LARGEUR_CANVAS - LARGEUR_JOUEUR) {
+        if (joueurAnimationIntro.x < LARGEUR_CANVAS - joueur.largeur) {
             joueurAnimationIntro.x += 2;
         }
         else {
@@ -211,7 +211,7 @@ function animerPersonnage() {
         }
     }
     else if (joueurAnimationIntro.dir === "bas") {
-        if (joueurAnimationIntro.y < HAUTEUR_CANVAS - HAUTEUR_JOUEUR) {
+        if (joueurAnimationIntro.y < HAUTEUR_CANVAS - joueur.hauteur) {
             joueurAnimationIntro.y += 5;
         }
         else {
@@ -264,20 +264,20 @@ function dessinerDecompte() {
  * Initialiser les propriétés des lucioles et du joueur dans la partie de jeu.
  */
 function initialiserPartieJeu() {
-    joueur.x = CENTRE - LARGEUR_JOUEUR / 2;
-    joueur.y = MILIEU - HAUTEUR_JOUEUR / 2;
-    joueur.largeur = LARGEUR_JOUEUR;
-    joueur.hauteur = HAUTEUR_JOUEUR;
-
+    joueur.largeur = imgJoueur.width;
+    joueur.hauteur = imgJoueur.height;
+    joueur.x = CENTRE - joueur.largeur / 2;
+    joueur.y = MILIEU - joueur.hauteur / 2;
+    
     // Initialiser les lucioles
     while (lucioles.length < NB_LUCIOLES) {
         // ON crée un nouvel objet avec des propriétés x, y, largeur, hauteur et 
         // on l'ajoute au tableau de lucioles
         let uneLuciole = {};
-        uneLuciole.x = Math.floor(Math.random() * (LARGEUR_CANVAS - LARGEUR_LUCIOLE));
-        uneLuciole.y = Math.floor(Math.random() * (HAUTEUR_CANVAS - HAUTEUR_LUCIOLE));
-        uneLuciole.largeur = LARGEUR_LUCIOLE;
-        uneLuciole.hauteur = HAUTEUR_LUCIOLE;
+        uneLuciole.largeur = imgLuciole.width;
+        uneLuciole.hauteur = imgLuciole.height;
+        uneLuciole.x = Math.floor(Math.random() * (LARGEUR_CANVAS - uneLuciole.largeur));
+        uneLuciole.y = Math.floor(Math.random() * (HAUTEUR_CANVAS - uneLuciole.hauteur));
 
         // Ajoute cette luciole (uneLuciole) dans le tableau des lucioles
         // Mais seulement si la luciole n'est pas en collision avec le joueur
@@ -322,8 +322,8 @@ function deplacerJoueur() {
 
     // Limiter le déplacement en X et en Y pour ne pas permettre au joueur de 
     // sortir de l'aire de jeu
-    joueur.x = Math.max(0, Math.min(joueur.x, LARGEUR_CANVAS - LARGEUR_JOUEUR));
-    joueur.y = Math.max(0, Math.min(joueur.y, HAUTEUR_CANVAS - HAUTEUR_JOUEUR));
+    joueur.x = Math.max(0, Math.min(joueur.x, LARGEUR_CANVAS - joueur.largeur));
+    joueur.y = Math.max(0, Math.min(joueur.y, HAUTEUR_CANVAS - joueur.hauteur));
 }
 
 /**
